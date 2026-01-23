@@ -1,0 +1,18 @@
+services:
+  patrolsys-ui:
+    build:
+      context: .
+    restart: always
+    container_name: patrolsys-ui
+    image: patrolsys-ui
+    networks:
+      - spring_cloud_default
+    external_links:
+      - patrolsys-gateway
+    ports:
+      - 80:80
+
+# 加入到后端网络， 默认为 patrolsys_default  | docker network ls   查看
+networks:
+  spring_cloud_default:
+    external: true
